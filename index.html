@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Registration Form</title>
+</head>
+<body>
+  <h2>Register User</h2>
+  <form action="process.php" method="POST">
+    <label for="username">Username:</label><br />
+    <input type="text" id="username" name="username" required /><br /><br />
+
+    <label for="email">Email:</label><br />
+    <input type="email" id="email" name="email" required /><br /><br />
+
+    <label for="role">Role:</label><br />
+    <select id="role" name="role" required>
+      <option value="admin">Admin</option>
+      <option value="editor">Editor</option>
+      <option value="guest">Guest</option>
+    </select><br /><br />
+
+    <input type="submit" value="Register" />
+  </form>
+</body>
+</html>
+<br>
+<br>
+<br>
+Explanation of included PHP OOP concepts:
+<br>
+Concept	        Where/how used
+<br>
+PHP Classes/Objects	    AdminUser, EditorUser, GuestUser, UserFactory, AbstractUser
+<br>
+PHP Constructor	    __construct() in AbstractUser to initialize properties
+<br>
+PHP Destructor	    __destruct() in AbstractUser to log destruction
+<br>
+PHP Access Modifiers	    public, protected, private on properties and methods
+<br>
+PHP Inheritance	    AdminUser, EditorUser, GuestUser extend AbstractUser
+<br>
+PHP Constants	    MIN_USERNAME_LENGTH, PERMISSIONS constants
+<br>
+PHP Abstract Classes	    AbstractUser enforces displayInfo() implementation
+<br>
+PHP Interfaces	    RoleInterface implemented by user classes
+<br>
+PHP Traits	    LoggerTrait for reusable logging method
+<br>
+PHP Static Methods/Properties	    UserCount static property and getUserCount() static method
+<br>
+PHP Namespaces	    namespace App\UserSystem; at the top
+<br>
+PHP Iterables	    getDetails() uses generator to yield user data
+
+<br><br>
+<textarea cols="190" rows="62" readonly>
+🧩 Diagram Explanation:
+🟦 Namespace
+
+    App\UserSystem
+    ➤ Organizes all classes and interfaces.
+
+🔷 Interface
+
+    RoleInterface
+
+        Method: getPermissions()
+
+🟪 Trait
+
+    LoggerTrait
+
+        Method: log($message)
+
+🟥 Abstract Class
+
+    AbstractUser
+
+        Properties: $username, $email, static $userCount
+
+        Methods: setUsername(), getUsername(), getEmail(), getDetails(), getUserCount()
+
+        Abstract Method: displayInfo()
+
+        Uses: LoggerTrait
+
+🟩 Concrete Classes (inherit AbstractUser & implement RoleInterface)
+
+    AdminUser
+
+        Permissions: ['manage_users', 'edit_content', 'view_reports']
+
+    EditorUser
+
+        Permissions: ['edit_content', 'view_reports']
+
+    GuestUser
+
+        Permissions: ['view_content']
+
+🟨 Factory
+
+    UserFactory
+
+        Static Method: createUser(username, email, role)
+
+📄 Client Code (Form Handler)
+
+    Validates form data (username, email, role)
+
+    Uses UserFactory::createUser()
+
+    Displays user info + details
+
+    Shows total user count (via AbstractUser::getUserCount())
+</textarea>
+<br><br>
